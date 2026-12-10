@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, Taha</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Three.js (r128) & Canvas Confetti -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#060609',
+                        velvet: '#0e0c13',
+                        gold: {
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#d97706',
+                        },
+                        sakura: {
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #060609;
+            color: #f4f4f5;
+        }
+
+        /* Cinematic Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Subtle Cinematic Letterbox Vignette */
+        .cinema-vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 15;
+            background: radial-gradient(circle at 50% 48%, transparent 35%, rgba(4, 4, 7, 0.72) 100%);
+        }
+
+        /* Gold & Rose Champagne Shimmer Text */
+        .text-gold-shimmer {
+            background: linear-gradient(125deg, #fffbeb 0%, #fde68a 28%, #fda4af 62%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shimmerGradient 6.5s linear infinite;
+        }
+
+        @keyframes shimmerGradient {
+            to { background-position: 200% center; }
+        }
+
+        /* Pulsing Gold Ring around Prompt */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.22); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 1px solid rgba(253, 230, 138, 0.55);
+            animation: pulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+            pointer-events: none;
+        }
+
+        /* Keepsake Glass Card */
+        .keepsake-card {
+            background: linear-gradient(155deg, rgba(20, 18, 26, 0.78) 0%, rgba(10, 9, 14, 0.92) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(253, 164, 175, 0.24);
+            box-shadow:
+                0 32px 70px -15px rgba(0, 0, 0, 0.88),
+                0 0 50px -12px rgba(253, 164, 175, 0.14),
+                inset 0 1px 0 0 rgba(254, 240, 138, 0.16);
+        }
+
+        /* Staggered Kinetic Typography Animations */
+        .kinetic-item {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .kinetic-item.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stage Overlay Transitions */
+        .act-overlay {
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .act-hidden {
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+        }
+
+        .act-active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Ambient Radial Glows -->
+    <div class="fixed top-[-15%] left-1/2 -translate-x-1/2 w-[90vw] max-w-[820px] h-[440px] bg-sakura-400/12 rounded-full blur-[140px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-18%] left-1/2 -translate-x-1/2 w-[85vw] max-w-[760px] h-[400px] bg-amber-500/12 rounded-full blur-[140px] pointer-events-none z-0"></div>
+
+    <!-- Fullscreen 3D WebGL Canvas (Three.js) -->
+    <div id="webgl-container" class="fixed inset-0 w-full h-full z-10 cursor-pointer"></div>
+
+    <!-- Foreground 2D Wind & Smoke Canvas Overlay -->
+    <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- Cinema Vignette & Subtle Film Grain -->
+    <div class="cinema-vignette"></div>
+    <div class="film-grain"></div>
+
+    <!-- Hidden File Input for Embedding Taha's Photo -->
+    <input type="file" id="photo-upload-input" accept="image/*" class="hidden">
+
+    <!-- Top-Right Sleek Audio Controls & Synced Birthday Lyric Indicator -->
+    <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 flex items-center gap-2.5">
+        <!-- Subtle Synced Floating Lyric Pill -->
+        <div id="lyric-pill" class="hidden items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] border border-sakura-300/25 backdrop-blur-md shadow-lg transition-all duration-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse"></span>
+            <span id="lyric-text" class="font-serif italic text-xs sm:text-sm text-gold-200/95 tracking-wide whitespace-nowrap">
+                Happy Birthday to you...
+            </span>
+        </div>
+
+        <!-- Replay Song Button -->
+        <button id="song-replay-btn" aria-label="Replay Birthday Song" title="Replay Birthday Song" class="hidden w-10 h-10 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-gold-300/25 backdrop-blur-md items-center justify-center text-gold-200/85 hover:text-white transition-all duration-300 shadow-lg">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+        </button>
+
+        <!-- Mute / Unmute Toggle -->
+        <button id="audio-toggle-btn" aria-label="Toggle Sound" class="w-10 h-10 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-gold-300/25 backdrop-blur-md flex items-center justify-center text-gold-200 transition-all duration-300 shadow-lg">
+            <!-- Sound Waves Icon (Default Active once started) -->
+            <svg id="icon-sound-on" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <!-- Muted Icon (Shown before first tap or when muted) -->
+            <svg id="icon-sound-off" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ACT 1 HUD: THE VELVET GIFT BOX -->
+    <div id="hud-act-1" class="act-overlay act-active fixed inset-x-0 bottom-12 sm:bottom-16 z-30 flex flex-col items-center justify-center px-4 text-center pointer-events-none">
+        <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-sakura-200/80 mb-3 font-medium">
+            A Special Delivery
+        </p>
+        <button id="btn-open-gift" class="pulse-ring pointer-events-auto relative px-7 py-3 rounded-full bg-gradient-to-r from-zinc-900/90 via-[#15121c]/90 to-zinc-900/90 border border-gold-300/45 shadow-[0_12px_35px_rgba(0,0,0,0.75)] hover:border-gold-200 transition-all duration-300 group">
+            <span class="font-serif italic text-lg sm:text-xl text-gold-200 group-hover:text-white tracking-wide">
+                Tap to open Taha's surprise
+            </span>
+        </button>
+    </div>
+
+    <!-- ACT 2 HUD: THE CAKE & MAKE-A-WISH SCENE -->
+    <div id="hud-act-2" class="act-overlay act-hidden fixed inset-0 z-30 flex flex-col items-center justify-between py-12 sm:py-16 px-4 text-center pointer-events-none">
+        <!-- Top Title -->
+        <div class="mt-2 sm:mt-4">
+            <p class="text-[11px] sm:text-xs tracking-[0.3em] uppercase text-gold-300/75 mb-2">
+                Close Your Eyes
+            </p>
+            <h2 class="font-serif italic text-3xl sm:text-5xl text-gold-shimmer font-semibold drop-shadow-lg">
+                Make a wish, Taha...
+            </h2>
+        </div>
+
+        <!-- Bottom Action Prompt -->
+        <div class="mb-2 sm:mb-4">
+            <button id="btn-blow-candle" class="pulse-ring pointer-events-auto relative px-7 py-3 rounded-full bg-zinc-950/80 backdrop-blur-md border border-sakura-300/45 hover:border-gold-300 transition-all duration-300 shadow-[0_12px_35px_rgba(0,0,0,0.8)]">
+                <span class="text-xs sm:text-sm tracking-[0.2em] uppercase text-gold-200 font-medium">
+                    Tap the flame to blow out the candle
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ACT 3 HUD: THE GRAND BIRTHDAY REVEAL & SAKURA PORTRAIT CARD -->
+    <div id="hud-act-3" class="act-overlay act-hidden fixed inset-0 z-30 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="keepsake-card relative w-full max-w-2xl rounded-[30px] p-6 sm:p-9 md:p-11 overflow-hidden my-auto">
+            
+            <!-- Subtle Gold Corner Filigree Accents -->
+            <div class="absolute top-3.5 left-3.5 w-7 h-7 border-t border-l border-gold-300/35 rounded-tl-xl pointer-events-none"></div>
+            <div class="absolute top-3.5 right-3.5 w-7 h-7 border-t border-r border-gold-300/35 rounded-tr-xl pointer-events-none"></div>
+            <div class="absolute bottom-3.5 left-3.5 w-7 h-7 border-b border-l border-gold-300/35 rounded-bl-xl pointer-events-none"></div>
+            <div class="absolute bottom-3.5 right-3.5 w-7 h-7 border-b border-r border-gold-300/35 rounded-br-xl pointer-events-none"></div>
+
+            <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8 md:gap-9">
+                
+                <!-- Sakura-Framed Keepsake Portrait -->
+                <div class="kinetic-item shrink-0 flex flex-col items-center" data-delay="100">
+                    <div id="sakura-portrait-frame" role="button" tabindex="0" aria-label="Taha's Keepsake Portrait" class="relative w-44 h-56 sm:w-48 sm:h-64 cursor-pointer group">
+                        <!-- Rose-Gold & Sakura Halo -->
+                        <div class="absolute -inset-2.5 rounded-[26px] bg-gradient-to-tr from-sakura-400/35 via-gold-300/30 to-sakura-300/35 blur-lg opacity-85 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        
+                        <!-- Sakura Blossom & Gold Frame Border -->
+                        <div class="relative w-full h-full p-1.5 rounded-[22px] bg-gradient-to-b from-sakura-300/70 via-gold-300/50 to-sakura-400/65 border border-gold-200/55 shadow-2xl">
+                            <div class="w-full h-full rounded-[17px] overflow-hidden bg-obsidian relative">
+                                <img 
+                                    id="taha-keepsake-img" 
+                                    alt="Taha" 
+                                    class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discreet "Save Final File" Pill (Appears ONLY when sender embeds a custom photo) -->
+                    <button id="btn-save-baked" class="hidden mt-3 px-3.5 py-1.5 rounded-full bg-gold-400/15 hover:bg-gold-400/25 border border-gold-300/45 text-[11px] tracking-wider uppercase text-gold-200 font-medium transition-all flex items-center gap-1.5 shadow-md">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Save Final File</span>
+                    </button>
+                </div>
+
+                <!-- Kinetic Typography Movie-Credit Reveal -->
+                <div class="flex-1 text-center md:text-left">
+                    <p class="kinetic-item text-[10px] sm:text-xs tracking-[0.28em] uppercase text-sakura-300/90 font-medium mb-2.5" data-delay="350">
+                        DECEMBER 11 &bull; CELEBRATING YOU
+                    </p>
+
+                    <h1 class="kinetic-item font-serif italic text-4xl sm:text-5xl font-semibold leading-[1.12] mb-4 text-gold-shimmer" data-delay="650">
+                        Happy Birthday, Taha
+                    </h1>
+
+                    <div class="kinetic-item w-16 h-[1px] bg-gradient-to-r from-sakura-300/60 via-gold-300/50 to-transparent mx-auto md:mx-0 mb-4" data-delay="850"></div>
+
+                    <p id="kinetic-wish-body" class="kinetic-item font-serif text-base sm:text-lg md:text-[19px] text-zinc-200/95 leading-relaxed mb-5 font-normal" data-delay="1100">
+                        May this new year bring you quiet strength, effortless success, and moments that genuinely make you smile. Keep shining the way you always do.
+                    </p>
+
+                    <p class="kinetic-item font-serif italic text-base sm:text-lg text-gold-200/90" data-delay="1650">
+                        &mdash; Wishing you the very best ✨
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom-Left Subtle Replay Icon (Visible in Act 3) -->
+    <button id="btn-replay" aria-label="Replay Experience" class="act-hidden fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-gold-300/25 backdrop-blur-md flex items-center gap-2 text-xs tracking-widest uppercase text-gold-200/85 hover:text-white transition-all duration-300 shadow-lg">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Replay</span>
+    </button>
+
+    <script>
+        /**
+         * =========================================================================
+         * 1. POLYPHONIC "HAPPY BIRTHDAY TO YOU" WEB AUDIO SYNTHESIZER & LYRIC SYNC
+         * =========================================================================
+         */
+        class CinematicAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.isMuted = false;
+                this.isStarted = false;
+                this.songTimers = [];
+                this.loopTimer = null;
+                this.masterGain = null;
+                this.delayNode = null;
+                this.delayFeedback = null;
+                this.onLyricChange = null;
+            }
+
+            init() {
+                if (this.isStarted) return;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+
+                this.ctx = new AudioCtx();
+                this.masterGain = this.ctx.createGain();
+                this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : 0.48, this.ctx.currentTime);
+                this.masterGain.connect(this.ctx.destination);
+
+                // Warm Stereo-Feel Delay / Reverb Bus for Music-Box Shimmer
+                this.delayNode = this.ctx.createDelay(1.0);
+                this.delayNode.delayTime.setValueAtTime(0.32, this.ctx.currentTime);
+
+                this.delayFeedback = this.ctx.createGain();
+                this.delayFeedback.gain.setValueAtTime(0.28, this.ctx.currentTime);
+
+                const delayFilter = this.ctx.createBiquadFilter();
+                delayFilter.type = 'lowpass';
+                delayFilter.frequency.setValueAtTime(1800, this.ctx.currentTime);
+
+                this.delayNode.connect(delayFilter);
+                delayFilter.connect(this.delayFeedback);
+                this.delayFeedback.connect(this.delayNode);
+                delayFilter.connect(this.masterGain);
+
+                this.isStarted = true;
+                this.playHappyBirthdaySong(false);
+            }
+
+            resume() {
+                if (!this.isStarted) {
+                    this.init();
+                } else if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggleMute() {
+                if (!this.isStarted) {
+                    this.init();
+                    this.isMuted = false;
+                } else {
+                    this.isMuted = !this.isMuted;
+                }
+
+                if (this.masterGain && this.ctx) {
+                    this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : 0.48, this.ctx.currentTime, 0.08);
+                }
+                return !this.isMuted;
+            }
+
+            clearScheduledSong() {
+                this.songTimers.forEach(id => clearTimeout(id));
+                this.songTimers = [];
+                if (this.loopTimer) {
+                    clearTimeout(this.loopTimer);
+                    this.loopTimer = null;
+                }
+            }
+
+            // Celesta / Music-Box Bell Lead Voice
+            playCelestaLead(freq, duration = 0.85, volume = 0.22) {
+                if (!this.ctx || this.isMuted) return;
+                const now = this.ctx.currentTime;
+
+                const osc1 = this.ctx.createOscillator();
+                const osc2 = this.ctx.createOscillator();
+                const shimmer = this.ctx.createOscillator();
+                const env = this.ctx.createGain();
+
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(freq, now);
+
+                shimmer.type = 'sine';
+                shimmer.frequency.setValueAtTime(freq * 2, now);
+
+                const osc2Gain = this.ctx.createGain();
+                osc2Gain.gain.setValueAtTime(0.08, now);
+
+                const shimmerGain = this.ctx.createGain();
+                shimmerGain.gain.setValueAtTime(0.045, now);
+                shimmerGain.gain.exponentialRampToValueAtTime(0.0001, now + Math.min(0.45, duration));
+
+                env.gain.setValueAtTime(0.0001, now);
+                env.gain.linearRampToValueAtTime(volume, now + 0.018);
+                env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc1.connect(env);
+                osc2.connect(osc2Gain);
+                osc2Gain.connect(env);
+                shimmer.connect(shimmerGain);
+                shimmerGain.connect(env);
+
+                env.connect(this.masterGain);
+                if (this.delayNode) {
+                    const send = this.ctx.createGain();
+                    send.gain.setValueAtTime(0.28, now);
+                    env.connect(send);
+                    send.connect(this.delayNode);
+                }
+
+                osc1.start(now);
+                osc2.start(now);
+                shimmer.start(now);
+                const stopTime = now + duration + 0.06;
+                osc1.stop(stopTime);
+                osc2.stop(stopTime);
+                shimmer.stop(stopTime);
+            }
+
+            // Soft Warm Rhodes-Style Harmonic Chord
+            playRhodesChord(freqs, duration = 1.65, volume = 0.055) {
+                if (!this.ctx || this.isMuted || !freqs) return;
+                const now = this.ctx.currentTime;
+
+                freqs.forEach((f, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const filter = this.ctx.createBiquadFilter();
+                    const env = this.ctx.createGain();
+
+                    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(f, now);
+
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(860, now);
+
+                    env.gain.setValueAtTime(0.0001, now);
+                    env.gain.linearRampToValueAtTime(volume, now + 0.09);
+                    env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    osc.connect(filter);
+                    filter.connect(env);
+                    env.connect(this.masterGain);
+
+                    osc.start(now);
+                    osc.stop(now + duration + 0.08);
+                });
+            }
+
+            // Gentle Warm Acoustic/Sub Bass Note
+            playWarmBass(freq, duration = 1.4, volume = 0.11) {
+                if (!this.ctx || this.isMuted || !freq) return;
+                const now = this.ctx.currentTime;
+
+                const osc = this.ctx.createOscillator();
+                const filter = this.ctx.createBiquadFilter();
+                const env = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(320, now);
+
+                env.gain.setValueAtTime(0.0001, now);
+                env.gain.linearRampToValueAtTime(volume, now + 0.05);
+                env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(filter);
+                filter.connect(env);
+                env.connect(this.masterGain);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.06);
+            }
+
+            /**
+             * Full Polyphonic "Happy Birthday to You" Arrangement in F Major
+             * Includes melody, Rhodes chords, warm bass notes, and synced lyric cues.
+             */
+            playHappyBirthdaySong(isGrandFinale = false) {
+                this.resume();
+                this.clearScheduledSong();
+
+                const beatMs = isGrandFinale ? 430 : 475; // Waltz 3/4 feel (~126–140 BPM)
+                const scaleBoost = isGrandFinale ? 1.18 : 1.0;
+
+                // Note frequencies (F Major: Bb4 = 466.16)
+                const N = {
+                    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+                    G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25,
+                    D5: 587.33, E5: 659.25, F5: 698.46,
+                    // Chords
+                    Fmaj: [174.61, 220.00, 261.63, 329.63],   // Fmaj7
+                    C7:   [196.00, 233.08, 261.63, 329.63],   // C7
+                    Bbmaj:[174.61, 233.08, 293.66, 349.23],   // Bbmaj7
+                    // Bass
+                    F2: 87.31, C3: 130.81, Bb2: 116.54
+                };
+
+                // 25-note complete "Happy Birthday to You" score in 3/4 time
+                const score = [
+                    // Phrase 1: "Happy Birthday to you"
+                    { f: N.C4, beats: 0.75, lyric: '♪ Happy Birthday to you...' },
+                    { f: N.C4, beats: 0.25 },
+                    { f: N.D4, beats: 1.0, chord: N.Fmaj, bass: N.F2 },
+                    { f: N.C4, beats: 1.0 },
+                    { f: N.F4, beats: 1.0, bass: N.C3 },
+                    { f: N.E4, beats: 2.0, chord: N.C7, bass: N.C3 },
+
+                    // Phrase 2: "Happy Birthday to you"
+                    { f: N.C4, beats: 0.75, lyric: '♪ Happy Birthday to you...' },
+                    { f: N.C4, beats: 0.25 },
+                    { f: N.D4, beats: 1.0, chord: N.C7, bass: N.C3 },
+                    { f: N.C4, beats: 1.0 },
+                    { f: N.G4, beats: 1.0, bass: N.C3 },
+                    { f: N.F4, beats: 2.0, chord: N.Fmaj, bass: N.F2 },
+
+                    // Phrase 3: "Happy Birthday dear Taha"
+                    { f: N.C4, beats: 0.75, lyric: '♪ Happy Birthday dear Taha...' },
+                    { f: N.C4, beats: 0.25 },
+                    { f: N.C5, beats: 1.0, chord: N.Fmaj, bass: N.F2 },
+                    { f: N.A4, beats: 1.0 },
+                    { f: N.F4, beats: 1.0, chord: N.Bbmaj, bass: N.Bb2 },
+                    { f: N.E4, beats: 1.0 },
+                    { f: N.D4, beats: 2.0, chord: N.Bbmaj, bass: N.Bb2 },
+
+                    // Phrase 4: "Happy Birthday to you!"
+                    { f: N.Bb4, beats: 0.75, lyric: '♪ Happy Birthday to you! ✨' },
+                    { f: N.Bb4, beats: 0.25 },
+                    { f: N.A4, beats: 1.0, chord: N.Fmaj, bass: N.F2 },
+                    { f: N.F4, beats: 1.0, chord: N.C7, bass: N.C3 },
+                    { f: N.G4, beats: 1.0, chord: N.C7, bass: N.C3 },
+                    { f: N.F4, beats: 3.0, chord: N.Fmaj, bass: N.F2, isFinalNote: true }
+                ];
+
+                let elapsedMs = 0;
+
+                score.forEach((step) => {
+                    const noteDurationSec = Math.max(0.45, (step.beats * beatMs) / 1000 * 1.18);
+                    const timerId = setTimeout(() => {
+                        if (step.lyric && typeof this.onLyricChange === 'function') {
+                            this.onLyricChange(step.lyric);
+                        }
+                        this.playCelestaLead(step.f, noteDurationSec, 0.23 * scaleBoost);
+                        if (isGrandFinale) {
+                            // Octave sparkle shimmer on grand finale
+                            this.playCelestaLead(step.f * 2, noteDurationSec * 0.9, 0.085);
+                        }
+                        if (step.chord) {
+                            this.playRhodesChord(step.chord, (step.beats + 1.4) * (beatMs / 1000), 0.055 * scaleBoost);
+                        }
+                        if (step.bass) {
+                            this.playWarmBass(step.bass, (step.beats + 1.1) * (beatMs / 1000), 0.12 * scaleBoost);
+                        }
+                        if (step.isFinalNote && isGrandFinale) {
+                            // Celebratory high bell arpeggio flourish at the end of the finale
+                            [698.46, 880.00, 1046.50, 1396.91].forEach((freq, idx) => {
+                                const flourishId = setTimeout(() => {
+                                    this.playCelestaLead(freq, 2.2, 0.13);
+                                }, idx * 90);
+                                this.songTimers.push(flourishId);
+                            });
+                        }
+                    }, elapsedMs);
+
+                    this.songTimers.push(timerId);
+                    elapsedMs += step.beats * beatMs;
+                });
+
+                // Gently repeat the song after a short breath so the celebration keeps playing
+                this.loopTimer = setTimeout(() => {
+                    this.playHappyBirthdaySong(false);
+                }, elapsedMs + 2200);
+            }
+
+            // Magical Shimmer Sparkle Chime (Gift Box Open)
+            playSparkleChime() {
+                this.resume();
+                if (!this.ctx || this.isMuted) return;
+                const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => {
+                        this.playCelestaLead(freq, 1.8, 0.14);
+                    }, idx * 70);
+                });
+            }
+
+            // Soft Wind Gust Whoosh (Candle Blow-Out)
+            playWindWhoosh() {
+                this.resume();
+                if (!this.ctx || this.isMuted) return;
+                const now = this.ctx.currentTime;
+                const bufferSize = this.ctx.sampleRate * 1.1;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(220, now);
+                filter.frequency.exponentialRampToValueAtTime(680, now + 0.35);
+                filter.frequency.exponentialRampToValueAtTime(180, now + 1.05);
+                filter.Q.value = 1.6;
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.24, now + 0.25);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.masterGain);
+
+                noise.start(now);
+                noise.stop(now + 1.1);
+            }
+
+            // Celebratory Grand Finale Reprise of "Happy Birthday to You" (Act 3 Reveal)
+            playCelebrationChord() {
+                this.resume();
+                this.playHappyBirthdaySong(true);
+            }
+        }
+
+        const audioEngine = new CinematicAudioEngine();
+
+        /**
+         * =========================================================================
+         * 2. SAKURA & GOLD KEEPSAKE PORTRAIT GENERATOR + PHOTO EMBEDDER
+         * =========================================================================
+         */
+        const STORAGE_KEY = 'taha_cinematic_portrait_v1';
+        let currentPortraitDataUrl = '';
+        let hasCustomPhoto = false;
+
+        function generateSakuraMonogramArt() {
+            const c = document.createElement('canvas');
+            c.width = 500;
+            c.height = 660;
+            const ctx = c.getContext('2d');
+
+            // 1. Soft Sakura Cherry Blossom Perimeter Backdrop
+            const bgGrad = ctx.createLinearGradient(0, 0, 500, 660);
+            bgGrad.addColorStop(0, '#ffe4e6');
+            bgGrad.addColorStop(0.45, '#fda4af');
+            bgGrad.addColorStop(1, '#9f1239');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 500, 660);
+
+            const blossomColors = ['#fff1f2', '#ffe4e6', '#fecdd3', '#fda4af'];
+            function drawBlossom(cx, cy, r, rot) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(rot);
+                for (let i = 0; i < 5; i++) {
+                    ctx.rotate((Math.PI * 2) / 5);
+                    ctx.beginPath();
+                    ctx.ellipse(0, -r * 0.56, r * 0.35, r * 0.58, 0, 0, Math.PI * 2);
+                    ctx.fillStyle = blossomColors[(i + Math.floor(cx)) % blossomColors.length];
+                    ctx.globalAlpha = 0.92;
+                    ctx.fill();
+                }
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2);
+                ctx.fillStyle = '#be185d';
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (let y = 14; y <= 646; y += 34) {
+                drawBlossom(18 + (y % 14), y, 22, y * 0.08);
+                drawBlossom(482 - (y % 14), y + 10, 22, -y * 0.08);
+            }
+            for (let x = 26; x <= 474; x += 36) {
+                drawBlossom(x, 18, 21, x * 0.07);
+                drawBlossom(x, 642, 21, -x * 0.07);
+            }
+
+            // 2. Inner Obsidian Luxury Frame
+            const ix = 34, iy = 34, iw = 432, ih = 592, rad = 24;
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(ix, iy, iw, ih, rad);
+            ctx.clip();
+
+            const innerGrad = ctx.createLinearGradient(ix, iy, ix, iy + ih);
+            innerGrad.addColorStop(0, '#1c1926');
+            innerGrad.addColorStop(0.55, '#100e16');
+            innerGrad.addColorStop(1, '#060609');
+            ctx.fillStyle = innerGrad;
+            ctx.fillRect(ix, iy, iw, ih);
+
+            // Warm Rose-Gold & Champagne Halo
+            const halo = ctx.createRadialGradient(250, 290, 15, 250, 290, 220);
+            halo.addColorStop(0, 'rgba(253, 164, 175, 0.28)');
+            halo.addColorStop(0.55, 'rgba(251, 191, 36, 0.14)');
+            halo.addColorStop(1, 'rgba(6, 6, 9, 0)');
+            ctx.fillStyle = halo;
+            ctx.fillRect(ix, iy, iw, ih);
+
+            // Ornamental Gold Filigree Crest Ring
+            ctx.beginPath();
+            ctx.arc(250, 285, 118, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(253, 230, 138, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(250, 285, 108, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(253, 164, 175, 0.25)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 6]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Artistic Editorial Monogram 'T'
+            const monoGrad = ctx.createLinearGradient(190, 200, 310, 360);
+            monoGrad.addColorStop(0, '#fffbeb');
+            monoGrad.addColorStop(0.45, '#fde68a');
+            monoGrad.addColorStop(1, '#fda4af');
+            ctx.fillStyle = monoGrad;
+            ctx.font = 'italic 600 138px Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('T', 250, 292);
+
+            // Floating Sakura Petals inside the dark frame
+            const innerPetals = [
+                { x: 105, y: 125, r: 9, rot: 0.5 },
+                { x: 395, y: 150, r: 10, rot: -0.4 },
+                { x: 118, y: 455, r: 8, rot: 0.8 },
+                { x: 382, y: 435, r: 9, rot: -0.6 },
+                { x: 250, y: 118, r: 7, rot: 0.2 }
+            ];
+            innerPetals.forEach(p => {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.r * 0.55, p.r, 0, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(253, 164, 175, 0.55)';
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // Subtitle Caption inside Frame
+            ctx.fillStyle = 'rgba(253, 230, 138, 0.85)';
+            ctx.font = '500 16px sans-serif';
+            ctx.letterSpacing = '6px';
+            ctx.fillText('TAHA', 250, 468);
+
+            ctx.restore();
+
+            // Crisp Gold Hairline Inner Border
+            ctx.beginPath();
+            ctx.roundRect(ix, iy, iw, ih, rad);
+            ctx.strokeStyle = 'rgba(253, 230, 138, 0.6)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            return c.toDataURL('image/png');
+        }
+
+        const keepsakeImgEl = document.getElementById('taha-keepsake-img');
+        const btnSaveBaked = document.getElementById('btn-save-baked');
+        const photoUploadInput = document.getElementById('photo-upload-input');
+        const sakuraPortraitFrame = document.getElementById('sakura-portrait-frame');
+
+        function initKeepsakePortrait() {
+            // Check if a custom photo was baked directly into the DOM or stored in localStorage
+            const bakedData = keepsakeImgEl.getAttribute('data-baked-photo');
+            if (bakedData && bakedData.startsWith('data:image/')) {
+                currentPortraitDataUrl = bakedData;
+                keepsakeImgEl.src = bakedData;
+                return;
+            }
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved && saved.startsWith('data:image/')) {
+                    currentPortraitDataUrl = saved;
+                    keepsakeImgEl.src = saved;
+                    hasCustomPhoto = true;
+                    btnSaveBaked.classList.remove('hidden');
+                    return;
+                }
+            } catch (_) {}
+
+            currentPortraitDataUrl = generateSakuraMonogramArt();
+            keepsakeImgEl.src = currentPortraitDataUrl;
+        }
+
+        function embedPhotoFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 760;
+                    const scale = img.width > maxDim ? maxDim / img.width : 1;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const compressedUrl = canvas.toDataURL('image/jpeg', 0.88);
+                    currentPortraitDataUrl = compressedUrl;
+                    keepsakeImgEl.src = compressedUrl;
+                    hasCustomPhoto = true;
+                    btnSaveBaked.classList.remove('hidden');
+
+                    try {
+                        localStorage.setItem(STORAGE_KEY, compressedUrl);
+                    } catch (_) {}
+
+                    audioEngine.playSparkleChime();
+                    launchFireworksBurst();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Click, Drag-and-Drop, and Ctrl+V Paste support on the Sakura Portrait Frame
+        sakuraPortraitFrame.addEventListener('click', (e) => {
+            e.stopPropagation();
+            photoUploadInput.click();
+        });
+        sakuraPortraitFrame.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                photoUploadInput.click();
+            }
+        });
+        photoUploadInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                embedPhotoFile(e.target.files[0]);
+            }
+        });
+        sakuraPortraitFrame.addEventListener('dragover', (e) => e.preventDefault());
+        sakuraPortraitFrame.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                embedPhotoFile(e.dataTransfer.files[0]);
+            }
+        });
+        window.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    embedPhotoFile(item.getAsFile());
+                    break;
+                }
+            }
+        });
+
+        // Download self-contained HTML file with Taha's embedded photo locked in
+        btnSaveBaked.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!currentPortraitDataUrl) return;
+
+            const cloneDoc = document.documentElement.cloneNode(true);
+            const cloneImg = cloneDoc.querySelector('#taha-keepsake-img');
+            const cloneSaveBtn = cloneDoc.querySelector('#btn-save-baked');
+            if (cloneImg) {
+                cloneImg.setAttribute('data-baked-photo', currentPortraitDataUrl);
+                cloneImg.removeAttribute('src');
+            }
+            if (cloneSaveBtn) {
+                cloneSaveBtn.classList.add('hidden');
+            }
+
+            const htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'happy-birthday-taha.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        /**
+         * =========================================================================
+         * 3. THREE.JS 3D CINEMATIC ENGINE (Gift Box, Birthday Cake, Bokeh & Petals)
+         * =========================================================================
+         */
+        const webglContainer = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x060609, 0.032);
+
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 2.2, 8.8);
+        camera.lookAt(0, 0.2, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        webglContainer.appendChild(renderer.domElement);
+
+        // --- Studio Three-Point + Candle Lighting ---
+        const ambientLight = new THREE.AmbientLight(0xffe4e6, 0.45);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.35);
+        keyLight.position.set(4.5, 8, 6);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        scene.add(keyLight);
+
+        const rimLight = new THREE.PointLight(0xfda4af, 1.6, 18);
+        rimLight.position.set(-4.5, 3.5, -4);
+        scene.add(rimLight);
+
+        const goldFillLight = new THREE.PointLight(0xfbbf24, 1.1, 16);
+        goldFillLight.position.set(4, -1.5, 4);
+        scene.add(goldFillLight);
+
+        // --- Shared Luxury Materials ---
+        const velvetMat = new THREE.MeshStandardMaterial({
+            color: 0x111018,
+            roughness: 0.58,
+            metalness: 0.18
+        });
+
+        const goldFoilMat = new THREE.MeshStandardMaterial({
+            color: 0xfde68a,
+            emissive: 0xd97706,
+            emissiveIntensity: 0.22,
+            roughness: 0.24,
+            metalness: 0.88
+        });
+
+        const roseGoldMat = new THREE.MeshStandardMaterial({
+            color: 0xfda4af,
+            emissive: 0xbe185d,
+            emissiveIntensity: 0.18,
+            roughness: 0.28,
+            metalness: 0.78
+        });
+
+        const darkChocolateMat = new THREE.MeshStandardMaterial({
+            color: 0x1b141a,
+            roughness: 0.42,
+            metalness: 0.12
+        });
+
+        const ganacheFrostingMat = new THREE.MeshStandardMaterial({
+            color: 0x2a1f28,
+            roughness: 0.25,
+            metalness: 0.2
+        });
+
+        // --- ACT 1 OBJECT: 3D VELVET & GOLD GIFT BOX ---
+        const giftGroup = new THREE.Group();
+        scene.add(giftGroup);
+
+        // Box Base
+        const boxBaseGeo = new THREE.BoxGeometry(2.3, 1.75, 2.3);
+        const boxBase = new THREE.Mesh(boxBaseGeo, velvetMat);
+        boxBase.position.y = -0.2;
+        boxBase.castShadow = true;
+        boxBase.receiveShadow = true;
+        giftGroup.add(boxBase);
+
+        // Gold Foil Trim Edges on Base
+        const baseTrimGeo = new THREE.BoxGeometry(2.34, 0.06, 2.34);
+        const baseTrimBottom = new THREE.Mesh(baseTrimGeo, goldFoilMat);
+        baseTrimBottom.position.y = -1.04;
+        giftGroup.add(baseTrimBottom);
+
+        // Vertical Cross Ribbons on Base
+        const ribbonBand1 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.77, 2.35), goldFoilMat);
+        ribbonBand1.position.y = -0.2;
+        giftGroup.add(ribbonBand1);
+
+        const ribbonBand2 = new THREE.Mesh(new THREE.BoxGeometry(2.35, 1.77, 0.36), goldFoilMat);
+        ribbonBand2.position.y = -0.2;
+        giftGroup.add(ribbonBand2);
+
+        // Box Lid Pivot Group (For 3D Lid Flip Animation)
+        const lidGroup = new THREE.Group();
+        lidGroup.position.set(0, 0.68, -1.18); // Hinge at back edge
+        giftGroup.add(lidGroup);
+
+        const lidMesh = new THREE.Mesh(new THREE.BoxGeometry(2.44, 0.38, 2.44), velvetMat);
+        lidMesh.position.set(0, 0.16, 1.18);
+        lidMesh.castShadow = true;
+        lidGroup.add(lidMesh);
+
+        const lidGoldRim = new THREE.Mesh(new THREE.BoxGeometry(2.47, 0.05, 2.47), goldFoilMat);
+        lidGoldRim.position.set(0, -0.01, 1.18);
+        lidGroup.add(lidGoldRim);
+
+        const lidRibbon1 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.4, 2.48), goldFoilMat);
+        lidRibbon1.position.set(0, 0.16, 1.18);
+        lidGroup.add(lidRibbon1);
+
+        const lidRibbon2 = new THREE.Mesh(new THREE.BoxGeometry(2.48, 0.4, 0.38), goldFoilMat);
+        lidRibbon2.position.set(0, 0.16, 1.18);
+        lidGroup.add(lidRibbon2);
+
+        // Sculpted 3D Satin Bow on Top of Lid
+        const bowGroup = new THREE.Group();
+        bowGroup.position.set(0, 0.46, 1.18);
+        lidGroup.add(bowGroup);
+
+        const bowKnot = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), roseGoldMat);
+        bowKnot.scale.set(1.1, 0.85, 1.1);
+        bowGroup.add(bowKnot);
+
+        const loopGeo = new THREE.TorusGeometry(0.34, 0.085, 16, 36);
+        for (let i = 0; i < 4; i++) {
+            const loop = new THREE.Mesh(loopGeo, i % 2 === 0 ? goldFoilMat : roseGoldMat);
+            const angle = (i * Math.PI) / 2 + Math.PI / 4;
+            loop.position.set(Math.cos(angle) * 0.28, 0.08, Math.sin(angle) * 0.28);
+            loop.rotation.y = -angle;
+            loop.rotation.x = Math.PI / 3.2;
+            bowGroup.add(loop);
+        }
+
+        // Inner Golden Light Core inside Box (Glows when opened)
+        const boxCoreLight = new THREE.PointLight(0xfde68a, 0, 12);
+        boxCoreLight.position.set(0, 0.5, 0);
+        giftGroup.add(boxCoreLight);
+
+        // --- ACT 2 OBJECT: LUXURY 3D DARK-CHOCOLATE & GOLD-LEAF CAKE ---
+        const cakeGroup = new THREE.Group();
+        cakeGroup.position.set(0, -5.5, 0); // Starts below stage, rises smoothly in Act 2
+        cakeGroup.visible = false;
+        scene.add(cakeGroup);
+
+        // Metallic Gold Cake Stand Platter
+        const platter = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.0, 0.12, 48), goldFoilMat);
+        platter.position.y = -1.15;
+        platter.receiveShadow = true;
+        cakeGroup.add(platter);
+
+        const standPedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.75, 0.55, 32), goldFoilMat);
+        standPedestal.position.y = -1.45;
+        cakeGroup.add(standPedestal);
+
+        // Bottom Cake Tier
+        const bottomTier = new THREE.Mesh(new THREE.CylinderGeometry(1.65, 1.68, 0.95, 48), darkChocolateMat);
+        bottomTier.position.y = -0.62;
+        bottomTier.castShadow = true;
+        bottomTier.receiveShadow = true;
+        cakeGroup.add(bottomTier);
+
+        // Rose-Gold Frosting Rim on Bottom Tier
+        const bottomFrosting = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.06, 16, 64), roseGoldMat);
+        bottomFrosting.rotation.x = Math.PI / 2;
+        bottomFrosting.position.y = -0.15;
+        cakeGroup.add(bottomFrosting);
+
+        // Gold-Leaf Pearl Ring around Bottom Base
+        for (let i = 0; i < 24; i++) {
+            const a = (i / 24) * Math.PI * 2;
+            const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), goldFoilMat);
+            pearl.position.set(Math.cos(a) * 1.68, -1.05, Math.sin(a) * 1.68);
+            cakeGroup.add(pearl);
+        }
+
+        // Top Cake Tier
+        const topTier = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.15, 0.85, 48), ganacheFrostingMat);
+        topTier.position.y = 0.28;
+        topTier.castShadow = true;
+        topTier.receiveShadow = true;
+        cakeGroup.add(topTier);
+
+        // Gold Foil Crown Ring on Top Tier
+        const topRim = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.05, 16, 64), goldFoilMat);
+        topRim.rotation.x = Math.PI / 2;
+        topRim.position.y = 0.70;
+        cakeGroup.add(topRim);
+
+        // Decorative Gold Leaf Flakes on Cake Sides
+        for (let i = 0; i < 14; i++) {
+            const a = (i / 14) * Math.PI * 2;
+            const flake = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.02), goldFoilMat);
+            const isTop = i % 2 === 0;
+            const r = isTop ? 1.15 : 1.68;
+            const y = isTop ? 0.25 + Math.sin(i) * 0.18 : -0.6 + Math.cos(i) * 0.2;
+            flake.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+            flake.rotation.y = -a + Math.PI / 2;
+            flake.rotation.z = i * 0.4;
+            cakeGroup.add(flake);
+        }
+
+        // Golden Taper Candle
+        const candleBody = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.92, 24), goldFoilMat);
+        candleBody.position.y = 1.16;
+        cakeGroup.add(candleBody);
+
+        const wick = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.015, 0.015, 0.12, 8),
+            new THREE.MeshBasicMaterial({ color: 0x27272a })
+        );
+        wick.position.y = 1.66;
+        cakeGroup.add(wick);
+
+        // Glowing 3D Candle Flame + Halo
+        const flameGroup = new THREE.Group();
+        flameGroup.position.set(0, 1.88, 0);
+        cakeGroup.add(flameGroup);
+
+        const flameOuterGeo = new THREE.ConeGeometry(0.14, 0.42, 24);
+        flameOuterGeo.translate(0, 0.1, 0);
+        const flameOuterMat = new THREE.MeshBasicMaterial({
+            color: 0xfbbf24,
+            transparent: true,
+            opacity: 0.9
+        });
+        const flameOuter = new THREE.Mesh(flameOuterGeo, flameOuterMat);
+        flameGroup.add(flameOuter);
+
+        const flameInnerGeo = new THREE.ConeGeometry(0.075, 0.26, 20);
+        flameInnerGeo.translate(0, 0.05, 0);
+        const flameInnerMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const flameInner = new THREE.Mesh(flameInnerGeo, flameInnerMat);
+        flameGroup.add(flameInner);
+
+        // Warm Candle PointLight casting real-time flicker onto the cake frosting
+        const candleLight = new THREE.PointLight(0xffb703, 2.2, 8);
+        candleLight.position.set(0, 2.05, 0.2);
+        cakeGroup.add(candleLight);
+
+        // --- 3D AMBIENT BOKEH SPARKLES & FLOATING SAKURA PETALS ---
+        const dustCount = 240;
+        const dustGeo = new THREE.BufferGeometry();
+        const dustPositions = new Float32Array(dustCount * 3);
+        const dustColors = new Float32Array(dustCount * 3);
+        const dustVelocities = [];
+
+        const cGold = new THREE.Color(0xfde68a);
+        const cSakura = new THREE.Color(0xfda4af);
+
+        for (let i = 0; i < dustCount; i++) {
+            dustPositions[i * 3] = (Math.random() - 0.5) * 18;
+            dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 12;
+            dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 14 - 1;
+
+            const col = Math.random() > 0.45 ? cGold : cSakura;
+            dustColors[i * 3] = col.r;
+            dustColors[i * 3 + 1] = col.g;
+            dustColors[i * 3 + 2] = col.b;
+
+            dustVelocities.push({
+                vy: (Math.random() * 0.008) + 0.002,
+                vx: (Math.random() - 0.5) * 0.006,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+        dustGeo.setAttribute('color', new THREE.BufferAttribute(dustColors, 3));
+
+        const dustMat = new THREE.PointsMaterial({
+            size: 0.09,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.78,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+
+        const starDustSystem = new THREE.Points(dustGeo, dustMat);
+        scene.add(starDustSystem);
+
+        // 3D Drifting Sakura Petals
+        const petalMeshes = [];
+        const petalShape = new THREE.Shape();
+        petalShape.moveTo(0, 0);
+        petalShape.quadraticCurveTo(0.08, 0.12, 0, 0.24);
+        petalShape.quadraticCurveTo(-0.08, 0.12, 0, 0);
+
+        const petalGeo = new THREE.ShapeGeometry(petalShape);
+        const petalMat = new THREE.MeshBasicMaterial({
+            color: 0xfda4af,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.65
+        });
+
+        for (let i = 0; i < 42; i++) {
+            const p = new THREE.Mesh(petalGeo, petalMat);
+            p.position.set(
+                (Math.random() - 0.5) * 15,
+                (Math.random() - 0.5) * 11,
+                (Math.random() - 0.5) * 10
+            );
+            p.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+            p.userData = {
+                vy: -(Math.random() * 0.012 + 0.005),
+                vx: (Math.random() - 0.5) * 0.008,
+                rotSpeedX: (Math.random() - 0.5) * 0.025,
+                rotSpeedY: (Math.random() - 0.5) * 0.025,
+                phase: Math.random() * Math.PI * 2
+            };
+            scene.add(p);
+            petalMeshes.push(p);
+        }
+
+        /**
+         * =========================================================================
+         * 4. FOREGROUND 2D FX CANVAS (Wind Gust Streaks & Curling Smoke Trail)
+         * =========================================================================
+         */
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let windStreaks = [];
+        let smokePuffs = [];
+
+        function resizeFxCanvas() {
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+
+        function triggerWindAndSmokeFX() {
+            const cx = fxCanvas.width * 0.5;
+            const cy = fxCanvas.height * 0.43;
+
+            // Gentle wind particle gust sweeping left-to-right across the candle
+            for (let i = 0; i < 28; i++) {
+                windStreaks.push({
+                    x: cx - 260 - Math.random() * 180,
+                    y: cy + (Math.random() - 0.5) * 140,
+                    len: 65 + Math.random() * 95,
+                    vx: 14 + Math.random() * 10,
+                    alpha: 0.45 + Math.random() * 0.35
+                });
+            }
+
+            // Realistic curling white smoke puffs rising from the extinguished wick
+            for (let i = 0; i < 22; i++) {
+                setTimeout(() => {
+                    smokePuffs.push({
+                        x: cx + (Math.random() - 0.5) * 6,
+                        y: cy,
+                        r: 4 + Math.random() * 4,
+                        vx: 0.4 + Math.random() * 0.6,
+                        vy: -(1.2 + Math.random() * 0.9),
+                        alpha: 0.55,
+                        curlPhase: Math.random() * Math.PI * 2
+                    });
+                }, i * 55);
+            }
+        }
+
+        function updateAndDrawFx() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+            // Draw Wind Gust Streaks
+            for (let i = windStreaks.length - 1; i >= 0; i--) {
+                const w = windStreaks[i];
+                w.x += w.vx;
+                w.alpha -= 0.014;
+                if (w.alpha <= 0) {
+                    windStreaks.splice(i, 1);
+                    continue;
+                }
+                const grad = fxCtx.createLinearGradient(w.x - w.len, w.y, w.x, w.y);
+                grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                grad.addColorStop(1, `rgba(254, 240, 138, ${w.alpha})`);
+                fxCtx.strokeStyle = grad;
+                fxCtx.lineWidth = 1.6;
+                fxCtx.beginPath();
+                fxCtx.moveTo(w.x - w.len, w.y);
+                fxCtx.lineTo(w.x, w.y);
+                fxCtx.stroke();
+            }
+
+            // Draw Curling Smoke Trail
+            for (let i = smokePuffs.length - 1; i >= 0; i--) {
+                const s = smokePuffs[i];
+                s.curlPhase += 0.08;
+                s.x += s.vx + Math.sin(s.curlPhase) * 0.85;
+                s.y += s.vy;
+                s.r += 0.28;
+                s.alpha -= 0.0055;
+
+                if (s.alpha <= 0) {
+                    smokePuffs.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.beginPath();
+                fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                fxCtx.fillStyle = `rgba(228, 228, 231, ${s.alpha * 0.45})`;
+                fxCtx.fill();
+            }
+        }
+
+        // --- Fireworks & Gold/Sakura Confetti Burst ---
+        function launchFireworksBurst() {
+            if (typeof confetti !== 'function') return;
+            const palette = ['#fde68a', '#fbbf24', '#fda4af', '#fecdd3', '#ffffff'];
+
+            confetti({
+                particleCount: 80,
+                spread: 90,
+                origin: { y: 0.55 },
+                colors: palette,
+                ticks: 260,
+                gravity: 0.82,
+                scalar: 1.0
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 45,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0.15, y: 0.6 },
+                    colors: palette
+                });
+                confetti({
+                    particleCount: 45,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 0.85, y: 0.6 },
+                    colors: palette
+                });
+            }, 220);
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 55,
+                    spread: 110,
+                    origin: { x: 0.5, y: 0.42 },
+                    colors: palette
+                });
+            }, 520);
+        }
+
+        /**
+         * =========================================================================
+         * 5. MULTI-ACT CINEMATIC STORY DIRECTOR & TIMELINE STATE MACHINE
+         * =========================================================================
+         */
+        let currentAct = 1; // 1: Gift Box, 1.5: Unboxing, 2: Cake & Candle, 2.5: Blowout, 3: Reveal
+        let actTimer = 0;
+        let pointerParallax = { x: 0, y: 0 };
+
+        const hudAct1 = document.getElementById('hud-act-1');
+        const hudAct2 = document.getElementById('hud-act-2');
+        const hudAct3 = document.getElementById('hud-act-3');
+        const btnOpenGift = document.getElementById('btn-open-gift');
+        const btnBlowCandle = document.getElementById('btn-blow-candle');
+        const btnReplay = document.getElementById('btn-replay');
+        const audioToggleBtn = document.getElementById('audio-toggle-btn');
+        const songReplayBtn = document.getElementById('song-replay-btn');
+        const lyricPill = document.getElementById('lyric-pill');
+        const lyricText = document.getElementById('lyric-text');
+        const iconSoundOn = document.getElementById('icon-sound-on');
+        const iconSoundOff = document.getElementById('icon-sound-off');
+
+        audioEngine.onLyricChange = (line) => {
+            if (lyricText) {
+                lyricText.textContent = line;
+            }
+        };
+
+        function updateAudioIcon(isPlaying) {
+            if (isPlaying) {
+                iconSoundOn.classList.remove('hidden');
+                iconSoundOff.classList.add('hidden');
+                if (lyricPill) {
+                    lyricPill.classList.remove('hidden');
+                    lyricPill.classList.add('flex');
+                }
+                if (songReplayBtn) {
+                    songReplayBtn.classList.remove('hidden');
+                    songReplayBtn.classList.add('flex');
+                }
+            } else {
+                iconSoundOn.classList.add('hidden');
+                iconSoundOff.classList.remove('hidden');
+                if (lyricPill) {
+                    lyricPill.classList.add('hidden');
+                    lyricPill.classList.remove('flex');
+                }
+            }
+        }
+
+        audioToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const active = audioEngine.toggleMute();
+            updateAudioIcon(active);
+        });
+
+        songReplayBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (audioEngine.isMuted) {
+                const active = audioEngine.toggleMute();
+                updateAudioIcon(active);
+            }
+            audioEngine.playHappyBirthdaySong(currentAct === 3);
+        });
+
+        // Transition: Act 1 -> Unboxing -> Act 2
+        function triggerAct1Unbox() {
+            if (currentAct !== 1) return;
+            currentAct = 1.5;
+            actTimer = 0;
+
+            audioEngine.init();
+            updateAudioIcon(!audioEngine.isMuted);
+            audioEngine.playSparkleChime();
+            launchFireworksBurst();
+
+            hudAct1.classList.remove('act-active');
+            hudAct1.classList.add('act-hidden');
+
+            // After lid flips open and golden light rays burst, smoothly transition to Act 2
+            setTimeout(() => {
+                currentAct = 2;
+                actTimer = 0;
+                giftGroup.visible = false;
+
+                cakeGroup.visible = true;
+                cakeGroup.position.y = -5.5;
+                flameGroup.visible = true;
+                candleLight.intensity = 2.2;
+
+                hudAct2.classList.remove('act-hidden');
+                hudAct2.classList.add('act-active');
+            }, 1350);
+        }
+
+        // Transition: Act 2 -> Blow Candle -> Act 3 Grand Reveal
+        function triggerAct2BlowCandle() {
+            if (currentAct !== 2) return;
+            currentAct = 2.5;
+            actTimer = 0;
+
+            audioEngine.playWindWhoosh();
+            triggerWindAndSmokeFX();
+
+            // Extinguish 3D Candle Flame
+            flameGroup.visible = false;
+            candleLight.intensity = 0;
+
+            hudAct2.classList.remove('act-active');
+            hudAct2.classList.add('act-hidden');
+
+            // Fireworks burst right after smoke rises
+            setTimeout(() => {
+                launchFireworksBurst();
+                audioEngine.playCelebrationChord();
+            }, 420);
+
+            // Settle camera onto Act 3 Sakura Portrait & Kinetic Typography Card
+            setTimeout(() => {
+                currentAct = 3;
+                actTimer = 0;
+
+                hudAct3.classList.remove('act-hidden');
+                hudAct3.classList.add('act-active');
+
+                btnReplay.classList.remove('act-hidden');
+                btnReplay.classList.add('act-active');
+
+                // Trigger staggered movie-credit reveals
+                const kineticElements = hudAct3.querySelectorAll('.kinetic-item');
+                kineticElements.forEach(el => {
+                    const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                    setTimeout(() => {
+                        el.classList.add('revealed');
+                    }, delay);
+                });
+            }, 1450);
+        }
+
+        // Replay entire animated video sequence from Act 1
+        function replayCinemaExperience() {
+            currentAct = 1;
+            actTimer = 0;
+
+            // Reset Act 3 & HUDs
+            hudAct3.classList.remove('act-active');
+            hudAct3.classList.add('act-hidden');
+            hudAct2.classList.remove('act-active');
+            hudAct2.classList.add('act-hidden');
+            btnReplay.classList.remove('act-active');
+            btnReplay.classList.add('act-hidden');
+
+            hudAct3.querySelectorAll('.kinetic-item').forEach(el => {
+                el.classList.remove('revealed');
+            });
+
+            // Reset 3D Gift Box
+            giftGroup.visible = true;
+            giftGroup.position.set(0, 0, 0);
+            giftGroup.scale.set(1, 1, 1);
+            lidGroup.rotation.set(0, 0, 0);
+            lidGroup.position.set(0, 0.68, -1.18);
+            bowGroup.scale.set(1, 1, 1);
+            boxCoreLight.intensity = 0;
+
+            // Reset 3D Cake
+            cakeGroup.visible = false;
+            cakeGroup.position.y = -5.5;
+            flameGroup.visible = true;
+            candleLight.intensity = 2.2;
+
+            // Reset Camera
+            camera.position.set(0, 2.2, 8.8);
+
+            // Show Act 1 Prompt
+            hudAct1.classList.remove('act-hidden');
+            hudAct1.classList.add('act-active');
+            audioEngine.playSparkleChime();
+        }
+
+        // Event Listeners for Taps/Clicks across Buttons and 3D Canvas
+        btnOpenGift.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerAct1Unbox();
+        });
+
+        btnBlowCandle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerAct2BlowCandle();
+        });
+
+        btnReplay.addEventListener('click', (e) => {
+            e.stopPropagation();
+            replayCinemaExperience();
+        });
+
+        webglContainer.addEventListener('click', () => {
+            if (currentAct === 1) {
+                triggerAct1Unbox();
+            } else if (currentAct === 2) {
+                triggerAct2BlowCandle();
+            }
+        });
+
+        // Subtle Mouse / Touch Parallax for 3D Depth
+        window.addEventListener('pointermove', (e) => {
+            pointerParallax.x = (e.clientX / window.innerWidth - 0.5) * 2;
+            pointerParallax.y = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        /**
+         * =========================================================================
+         * 6. MAIN 60FPS CINEMA RENDER LOOP
+         * =========================================================================
+         */
+        const clock = new THREE.Clock();
+
+        function animateCinema() {
+            requestAnimationFrame(animateCinema);
+
+            const dt = clock.getDelta();
+            const elapsed = clock.getElapsedTime();
+            actTimer += dt;
+
+            // 1. Update StarDust & Sakura Petals
+            const posAttr = dustGeo.attributes.position;
+            for (let i = 0; i < dustCount; i++) {
+                let y = posAttr.getY(i) + dustVelocities[i].vy;
+                let x = posAttr.getX(i) + Math.sin(elapsed + dustVelocities[i].phase) * 0.003;
+                if (y > 6) y = -6;
+                posAttr.setXYZ(i, x, y, posAttr.getZ(i));
+            }
+            posAttr.needsUpdate = true;
+
+            for (const p of petalMeshes) {
+                p.position.y += p.userData.vy;
+                p.position.x += p.userData.vx + Math.sin(elapsed * 1.4 + p.userData.phase) * 0.005;
+                p.rotation.x += p.userData.rotSpeedX;
+                p.rotation.y += p.userData.rotSpeedY;
+                if (p.position.y < -6) {
+                    p.position.y = 6;
+                    p.position.x = (Math.random() - 0.5) * 15;
+                }
+            }
+
+            // 2. Act-Specific 3D Choreography
+            if (currentAct === 1) {
+                // Act 1: Velvet Gift Box gentle hover & showcase spin
+                giftGroup.position.y = Math.sin(elapsed * 1.8) * 0.16;
+                giftGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.38 + pointerParallax.x * 0.25;
+                giftGroup.rotation.x = pointerParallax.y * 0.1;
+            } else if (currentAct === 1.5) {
+                // Act 1.5: Bow unties & Lid flips open in 3D with golden light burst
+                const t = Math.min(actTimer / 1.1, 1);
+                const ease = 1 - Math.pow(1 - t, 3);
+
+                bowGroup.scale.setScalar(Math.max(0.01, 1 - ease * 0.85));
+                lidGroup.rotation.x = -ease * (Math.PI * 0.68);
+                lidGroup.position.y = 0.68 + ease * 0.45;
+                boxCoreLight.intensity = Math.sin(t * Math.PI) * 6.5;
+
+                // Dolly camera slightly forward into the glow
+                camera.position.z = THREE.MathUtils.lerp(camera.position.z, 6.8, 0.06);
+            } else if (currentAct === 2) {
+                // Act 2: Luxury Cake rises smoothly onto center stage
+                cakeGroup.position.y = THREE.MathUtils.lerp(cakeGroup.position.y, -0.35, 0.065);
+                cakeGroup.rotation.y = Math.sin(elapsed * 0.5) * 0.25 + pointerParallax.x * 0.25;
+
+                camera.position.z = THREE.MathUtils.lerp(camera.position.z, 7.6, 0.05);
+                camera.position.y = THREE.MathUtils.lerp(camera.position.y, 1.9, 0.05);
+
+                // Realistic Candle Flame Flicker
+                const flicker = 1 + Math.sin(elapsed * 18) * 0.06 + Math.cos(elapsed * 29) * 0.04;
+                flameGroup.scale.set(1, flicker, 1);
+                flameGroup.rotation.z = Math.sin(elapsed * 9) * 0.07;
+                candleLight.intensity = 2.1 + Math.sin(elapsed * 22) * 0.35;
+            } else if (currentAct === 2.5) {
+                // Act 2.5: Post-blowout gentle camera pull back
+                cakeGroup.rotation.y += 0.006;
+                camera.position.z = THREE.MathUtils.lerp(camera.position.z, 8.8, 0.04);
+            } else if (currentAct === 3) {
+                // Act 3: Cake drifts softly downward in background bokeh while Keepsake Card shines
+                cakeGroup.position.y = THREE.MathUtils.lerp(cakeGroup.position.y, -3.2, 0.04);
+                cakeGroup.rotation.y += 0.004;
+                camera.position.x = THREE.MathUtils.lerp(camera.position.x, pointerParallax.x * 0.35, 0.05);
+                camera.position.y = THREE.MathUtils.lerp(camera.position.y, 2.0 - pointerParallax.y * 0.2, 0.05);
+            }
+
+            camera.lookAt(0, 0.2, 0);
+            renderer.render(scene, camera);
+
+            // 3. Render Foreground Wind & Smoke FX
+            updateAndDrawFx();
+        }
+
+        // Responsive Resize Handler
+        function handleResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            resizeFxCanvas();
+        }
+
+        window.addEventListener('resize', handleResize);
+
+        // Initialize Everything Cleanly on Load
+        window.onload = function () {
+            initKeepsakePortrait();
+            resizeFxCanvas();
+            animateCinema();
+        };
+    </script>
+</body>
+</html>
